@@ -1,0 +1,12 @@
+MANIFEST 校验失败的预期报错样例（负向自检；在仓库外副本上执行）
+============================================================
+步骤：复制仓库 → 篡改 reference/engine.js（末尾追加一行注释）→ python tests/manifest.py --check
+预期：返回码 1，输出 [fail] 并指出被改文件；证明清单校验不是空跑通过。
+实际输出：
+$ python tests/manifest.py --check
+[fail] MANIFEST 与磁盘不一致：缺 0、多 0、变 1
+  - reference/engine.js
+$ echo $?
+1
+
+结论：篡改被检出（fail + exit 1）；原始仓库 MANIFEST --check 为 [ok]（见 evidence/tests.txt 与复跑）。

@@ -105,7 +105,18 @@ python identify.py                         # brief / data / key 三列 SHA-256
 
 **证据包（`evidence/`）**：`tests.txt`（完整 pytest 原始输出 + fresh clone 输出）、`fresh-clone.txt`、`repro.txt`（一键复跑与预期）、`oracle.txt`（年度/月度/酒厂读数 + 60 条看点 + 边界样例）、`identify.txt`、`cross-check.txt`、`summary.md`、`MANIFEST.sha256`、6 张 1440×960 桌面截图（menu/spectrum/recipe/axes/blind/selected）、2 张 390×844@2x 手机整页（menu/blind）、6 份 1200×840 导出 SVG（五视图 + 六轴选中）、`export-sample.csv`。
 
-**去重复核（第三方可自行判定）**：`python identify.py` 输出 brief/data/key 三列指纹；`python tests/cross_check.py` 对同批已交付 `clawhunt-12274 / 12275 / 12277 / 12278 / 11679` 逐文件 SHA-256（同哈希才计相同）+ 视图标签集合 + 18 个主题专属词；`evidence/cross-check.txt` 记录 **0 个相同、视图交集空、0 个主题词命中**，结论：**不重复**。范围边界：不含他人在制单、在投未交付包与更早系列。仓库外 fresh clone 无同批目录时，`tests/cross_check.py` 回退读取 `evidence/cross-check.txt`。
+**去重复核（第三方可自行判定）**：`python identify.py` 输出 brief/data/key 三列指纹；一条命令 `python tests/cross_check.py` 对同批已交付 `clawhunt-12274 / 12275 / 12277 / 12278 / 11679` 逐文件 SHA-256（同哈希才计相同）+ 视图标签集合 + 18 个主题专属词，输出「逐文件 0 个相同、视图交集空、0 个主题词命中、结论：不重复」；`evidence/cross-check.txt` 为实跑记录。范围边界：不含他人在制单、在投未交付包与更早系列。仓库外 fresh clone 无同批目录时，`tests/cross_check.py` 回退读取 `evidence/cross-check.txt`。**与同批题包的差异对照**：
+
+| 题包 | 场景 / 数据 | 五视图家族 | 视觉 | 标记数 |
+| --- | --- | --- | --- | --- |
+| #12274 | 岚城轨交 8 线 × 12 站序（96 站席） | 线网图 / 断面负荷 / 通勤冲积 / 潮汐差 / 满载榜 | 墨黑 + 信号黄站牌 | 96 |
+| #12275 | 青岚八窑 × 12 窑次（96 窑火） | 窑膛 / 窑火 / 窑期 / 窑温 / 成色 | 瓷白 + 钴蓝 + 朱砂 | 96 |
+| #12277 | 鹭湾 6 站 × 12 月（72 潮差） | 年轮 / 潮线 / 潮历 / 潮位 / 温潮 | 海图手账 | 72 |
+| #12278 | 8 部影片 × 7 天（56 票房） | 日榜 / 走势 / 份额 / 价座 / 名次 | 暗夜影院 + 金 | 56 |
+| #11679 | 2026 日落数据动画（非切换题） | 单动画 | 日落 | — |
+| **#12272（本包）** | **澄川精酿 8 厂 × 12 月（96 款月度限定）** | **酒单墙 / 色阶带 / 配方三角 / 六轴场 / 盲评场** | **米黄纸本 + 琥珀 + 酒标** | **96** |
+
+**清单负向自检**：`evidence/manifest-negative.txt` —— 在仓库外副本篡改 `reference/engine.js` 后 `python tests/manifest.py --check` 返回 `[fail] MANIFEST 与磁盘不一致：缺 0、多 0、变 1` 并 `exit 1`，证明清单校验不是空跑通过。
 
 ## 六、范围外与限制
 

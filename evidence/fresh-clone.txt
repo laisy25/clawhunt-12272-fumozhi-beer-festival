@@ -1,27 +1,23 @@
 浮沫志 · 2026 澄川精酿啤酒节 — fresh clone 复核（ClawHunt #12272）
 ==================================================================
 仓库：https://github.com/laisy25/clawhunt-12272-fumozhi-beer-festival
-clone 命令：git clone https://github.com/laisy25/clawhunt-12272-fumozhi-beer-festival.git
-clone 位置：仓库外临时目录（tmp/fresh-clone-12272；不进仓库、不进 MANIFEST）
+clone 位置：仓库外临时目录 tmp/fresh-clone-final（不进仓库、不进 MANIFEST）
 环境：Windows 11 x64 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151（headless，offline=True，file://）
-结果：4 项检查全部通过；pytest 47 passed。
-说明：clone 于 commit c5d5042（代码/测试/数据/设计稿与该 commit 逐字节相同）；其后提交仅补充文档与证据（README 哈希、fresh-clone.txt、tests.txt 追加），不改变测试对象。
+结果：4 项检查全部通过；pytest 47 passed；MANIFEST 53 个文件一致。
+说明：clone 于最终提交 56bf4b6（代码/测试/数据/设计稿/文档与该 commit 逐字节相同）。
 ------------------------------------------------------------------
-$ git clone https://github.com/laisy25/clawhunt-12272-fumozhi-beer-festival.git
-Cloning into 'C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-12272\tmp\fresh-clone-12272'...
+$ git clone https://github.com/laisy25/clawhunt-12272-fumozhi-beer-festival.git   # 仓库外临时目录 tmp/fresh-clone-final
 $ git rev-parse HEAD
-c5d5042de790a5b9d17f690f7fbf38b8fb04c516
+56bf4b69fbc5af8f22be375349ed6b540dd3564c
 $ python input/generate.py --check
 OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
 beers.csv sha256 = 34d4191380295b566ff612d1214a53a9259624107b2db1c6f8d8b156950d8656
 $ python input/design/make_design.py --check
 [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
 $ python tests/manifest.py --check
-[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+[ok] MANIFEST.sha256 与磁盘一致（53 个文件）
 $ python -m pytest -q
 ...............................................                          [100%]
-47 passed in 126.25s (0:02:06)
-
-
+47 passed in 125.43s (0:02:05)
 ------------------------------------------------------------------
 结论：fresh clone 干净环境复跑通过（generate --check / make_design --check / manifest --check / 47 passed）。

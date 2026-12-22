@@ -88,7 +88,7 @@ python -m pip install pytest==9.2.0 playwright==1.62.0 pillow
 python -m playwright install chromium
 
 # 1) 数据 / 设计 / 清单复跑（包根）
-python input/generate.py --check          # OK: 4 个文件一致；beers.csv sha256 = e90158d6…
+python input/generate.py --check          # OK: 4 个文件一致；beers.csv sha256 = 34d41913…
 python input/design/make_design.py --check # [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
 python tests/manifest.py --check           # [ok] MANIFEST.sha256 与磁盘一致（NN 个文件）
 

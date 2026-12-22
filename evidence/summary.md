@@ -6,7 +6,7 @@
 
 | 检查 | 命令 | 结果 | 证据 |
 | --- | --- | --- | --- |
-| 数据复现 | `python input/generate.py --check` | OK：4 个文件一致；`beers.csv` sha256 `e90158d6…` | `tests.txt` 前段 / 复跑 |
+| 数据复现 | `python input/generate.py --check` | OK：4 个文件一致；`beers.csv` sha256 `34d41913…` | `tests.txt` 前段 / 复跑 |
 | 设计稿复现 | `python input/design/make_design.py --check` | `[ok]` 2 个文件逐字节一致 | `tests.txt` |
 | 自动验收（本地） | `python -m pytest -q` | **47 passed**（约 2 分钟；离线 Chromium） | `tests.txt` |
 | 自动验收（fresh clone） | `git clone` 后 `python -m pytest -q` | **47 passed** | `fresh-clone.txt`、`tests.txt` 末段 |

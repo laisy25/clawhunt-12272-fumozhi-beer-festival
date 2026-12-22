@@ -9,7 +9,7 @@
 1) python input/generate.py --check
    预期末两行：
    OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
-   beers.csv sha256 = e90158d695bd2b84bb82d23f9dfec30a23ce45f0f58d2673dc8ba14012c68557
+   beers.csv sha256 = 34d4191380295b566ff612d1214a53a9259624107b2db1c6f8d8b156950d8656
 
 2) python input/design/make_design.py --check
    预期：

@@ -1,2 +1,77 @@
+浮沫志 · 2026 澄川精酿啤酒节 — 自动验收实跑日志（ClawHunt #12272）
+环境：Windows 11 x64 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151（headless，offline=True，file://）
+命令：python -m pytest -q   （约 2 分钟；全部离线）
+==================================================================
 ...............................................                          [100%]
 47 passed in 125.25s (0:02:05)
+
+==================================================================
+用例清单（python -m pytest --collect-only -q；47 项 = 12 题包/数据/文档 + 35 离线 Playwright）
+==================================================================
+tests/test_story.py::test_desktop_viewport_layout
+tests/test_story.py::test_hashchange_applies
+tests/test_story.py::test_mobile_layout_and_touch
+tests/test_story.py::test_readme_acceptance_and_commands
+tests/test_story.py::test_evidence_bundle
+tests/test_story.py::test_export_svg_all_views_and_selection
+tests/test_story.py::test_axes_line_click
+tests/test_story.py::test_resize_relayout
+tests/test_story.py::test_keyboard_tabs_months_and_shortcuts
+tests/test_story.py::test_default_state_and_kpis
+tests/test_story.py::test_data_reproducible_from_generator
+tests/test_story.py::test_data_integrity_and_months
+tests/test_story.py::test_oracle_formats_and_kpis
+tests/test_story.py::test_transition_morph_to_axes_and_back
+tests/test_story.py::test_mark_click_selects_beer_and_month
+tests/test_story.py::test_recipe_geometry_matches_oracle
+tests/test_story.py::test_identify_and_dedup
+tests/test_story.py::test_month_list_and_brewery_profiles
+tests/test_story.py::test_play_pause_speed_and_loop
+tests/test_story.py::test_reduced_motion_instant
+tests/test_story.py::test_menu_month_band_switching
+tests/test_story.py::test_export_csv_exact
+tests/test_story.py::test_reselect_esc_and_row_click_clear
+tests/test_story.py::test_accessibility_contract
+tests/test_story.py::test_axes_geometry_matches_oracle
+tests/test_story.py::test_transition_view_timing_and_easing
+tests/test_story.py::test_spectrum_geometry_and_chips_match_oracle
+tests/test_story.py::test_sources_license_and_compliance
+tests/test_story.py::test_offline_boot_no_network
+tests/test_story.py::test_transition_interruption_and_rapid_switch
+tests/test_story.py::test_oracle_extremes_ties_and_recipe_sum
+tests/test_story.py::test_selection_highlight_all_views
+tests/test_story.py::test_blind_geometry_matches_oracle
+tests/test_story.py::test_legend_selection_and_focus_opacity
+tests/test_story.py::test_four_parts_present
+tests/test_story.py::test_insights_match_oracle_all_views
+tests/test_story.py::test_design_assets_and_tokens
+tests/test_story.py::test_menu_geometry_matches_oracle
+tests/test_story.py::test_copy_link_and_fallback
+tests/test_story.py::test_oracle_insights_all_views
+tests/test_story.py::test_data_table_matches_oracle
+tests/test_story.py::test_hash_deeplink_and_invalid_fallback
+tests/test_story.py::test_export_svg_menu
+tests/test_story.py::test_rubric_has_yes_no_items_in_three_families_and_test_mapping
+tests/test_story.py::test_tooltip_content_and_hide
+tests/test_story.py::test_transition_all_pairs
+tests/test_story.py::test_static_layer_crossfade
+
+47 tests collected in 0.60s
+
+==================================================================
+fresh clone 复核（仓库外临时目录；commit c5d5042；47 passed）
+==================================================================
+$ git clone https://github.com/laisy25/clawhunt-12272-fumozhi-beer-festival.git
+Cloning into 'C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-12272\tmp\fresh-clone-12272'...
+$ git rev-parse HEAD
+c5d5042de790a5b9d17f690f7fbf38b8fb04c516
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
+beers.csv sha256 = 34d4191380295b566ff612d1214a53a9259624107b2db1c6f8d8b156950d8656
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（52 个文件）
+$ python -m pytest -q
+...............................................                          [100%]
+47 passed in 126.25s (0:02:06)

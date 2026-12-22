@@ -87,9 +87,22 @@
 | 4 | 附素材来源与授权说明（覆盖训练并允许改写） | `SOURCES.md`（逐文件 → 生成脚本 → 授权条款）+ `LICENSE`（MIT + 训练/评测/改写附加说明）；全部虚构原创；无外部素材 | S1、S2、S3；`test_sources_license_and_compliance`、`test_design_assets_and_tokens` |
 | 5 | 属指定场景与题型，不与其他单重复 | 场景 = 图表切换过渡（五视图连续变形）；题型 = Visual Coding SVG 与动画（专家）；`evidence/cross-check.txt`：与同批 5 包逐文件 0 相同、视图交集空、18 主题词 0 命中 | S4；`test_identify_and_dedup` |
 
-## 七、边界样例（验收时优先抽查）
+### 验收 2「逐条对应需求」编号映射（R1–R3 → 成品 → 用例）
 
-1. **并列极值**：最苦 96 IBU = 苦昼·铁锚（B2-05）与 松针·松脂（B6-03）；最浅 SRM 3 = 麦浪·初雪（B4-01）与 麦浪·晨露（B4-05）；最低价 22 元同此两款 → 文案必须写「各 / 并列」。
+| 需求条目 | 成品落点（文件 / 字段） | 用例 |
+| --- | --- | --- |
+| R1.1 数据与口径（月度票数/均分、加权均分、极值、竞争名次、配方、色区） | `reference/engine.js::buildModel / kpis`；`input/data/README.md` | `test_oracle_extremes_ties_and_recipe_sum`、`test_oracle_formats_and_kpis` |
+| R1.2 五视图（酒单墙/色阶带/配方三角/六轴场/盲评场） | `engine.js::layout` + `app.js::applyFrame`；`data-view` | `test_menu_geometry_matches_oracle`、`test_spectrum_geometry_and_chips_match_oracle`、`test_recipe_geometry_matches_oracle`、`test_axes_geometry_matches_oracle`、`test_blind_geometry_matches_oracle` |
+| R1.3 六 KPI / 本月酒单 / 酒厂&酒款档案 / 数据表 | `index.html` KPI；`app.js::fillKpis / renderMonthList / renderProfile`；`engine.js::tableRows` | `test_default_state_and_kpis`、`test_month_list_and_brewery_profiles`、`test_data_table_matches_oracle` |
+| R1.4 60 条看点 | `engine.js::monthInsight`；`tests/oracle.py::insight` | `test_oracle_insights_all_views`、`test_insights_match_oracle_all_views` |
+| R2.1 连续变形（600/420/260ms、easeOutCubic、六边形↔六轴折线）与打断 | `app.js::startAnim / lerpFrame / setState`；`body[data-anim-t]` | `test_transition_view_timing_and_easing`、`test_transition_morph_to_axes_and_back`、`test_transition_interruption_and_rapid_switch`、`test_transition_all_pairs` |
+| R2.2 播放、速度、循环、暂停、减少动态 | `app.js::togglePlay / scheduleTick`；`prefers-reduced-motion` | `test_play_pause_speed_and_loop`、`test_reduced_motion_instant` |
+| R2.3 选中/图例/酒单行/Esc/tooltip/键盘/深链/图例与月份状态 | `app.js::toggleBeer / toggleBrewery / clearSelection / tooltipHtml / onGlobalKey / parseHash` | `test_mark_click_selects_beer_and_month`、`test_legend_selection_and_focus_opacity`、`test_reselect_esc_and_row_click_clear`、`test_tooltip_content_and_hide`、`test_keyboard_tabs_months_and_shortcuts`、`test_hash_deeplink_and_invalid_fallback`、`test_hashchange_applies`、`test_selection_highlight_all_views`、`test_axes_line_click` |
+| R3.1 导出 SVG / CSV、复制链接 | `app.js::buildExportSvg / exportCsv / copyLink`；`engine.js::csvText` | `test_export_svg_menu`、`test_export_svg_all_views_and_selection`、`test_export_csv_exact`、`test_copy_link_and_fallback` |
+| R3.2 手机 390、响应式重排、无障碍、严格 CSP | `styles.css` 断点；`index.html` 语义/aria/CSP；`app.js::relayout` | `test_mobile_layout_and_touch`、`test_desktop_viewport_layout`、`test_resize_relayout`、`test_accessibility_contract`、`test_offline_boot_no_network` |
+| R3.3 数据/设计可复现、证据、去重、文档 | `generate.py`、`make_design.py`、`manifest.py`、`cross_check.py`、`identify.py`、`evidence/`、README/SOURCES | `test_data_reproducible_from_generator`、`test_design_assets_and_tokens`、`test_evidence_bundle`、`test_identify_and_dedup`、`test_sources_license_and_compliance`、`test_readme_acceptance_and_commands`、`test_four_parts_present` |
+
+## 七、边界样例（验收时优先抽查）1. **并列极值**：最苦 96 IBU = 苦昼·铁锚（B2-05）与 松针·松脂（B6-03）；最浅 SRM 3 = 麦浪·初雪（B4-01）与 麦浪·晨露（B4-05）；最低价 22 元同此两款 → 文案必须写「各 / 并列」。
 2. **评分并列**：95.6 = 山雀·云雾 / 野渡·野菌；92.4 = 泡沫·春分 / 山雀·溪石 / 松针·松风；90.8 = 苦昼·重炮 / 山雀·野莓；88.6 = 泡沫·午后 / 苦昼·铅灰 / 麦浪·谷仓 / 松针·篝火。
 3. **月度并列**：三月票王 1,620 票 = 泡沫·纸飞机 / 山雀·雾松；一月最高分 91.8 = 泡沫·晨雾 / 野渡·渡口；十二月最苦 38 IBU = 泡沫·小满 / 苦昼·长夜；六月最浅 SRM 6 三款并列。
 4. **单点边界**：B2-04 黑潮 = 最烈 11.6 + 最黑 66 + 最高 OG 24.6；B5-08 极夜 = 最高分 96.8 + 最高价 68；B1-01 晨雾 = 票王 2,460；B8-06 奶盖 = 最低分 78.4 + 最低票 320；B4-05 晨露 = 最低 ABV 3.2；B8-01 早安 = 最低 IBU 8。
@@ -101,6 +114,23 @@
 10. **导出边界**：酒单墙导出含色带、其余视图不含；六轴场导出为 6 点折线（`fill-opacity=0`）；所有导出无 `style=`/`href`/`url(`/`<image>`/`<script>`。
 11. **深链边界**：`#view=blind&month=13&brewery=b2&beer=NOPE` → 回退 `#view=blind&month=1&brewery=b2`；`#view=axes&month=8&beer=B5-08` → 规范写为 `…&brewery=b5&beer=B5-08`。
 12. **插值边界**：切视图 150ms 时 `anim-t ≈ 0.58`；切到六轴场 150ms 时 `fill-opacity ≈ 0.58` 且 `d` 已是开折线；520ms 仍 `animating=true`，620ms 收束；打断首帧位移 < 全程 25%。
+
+## 七b、定量断言编号清单（供逐条勾选；文件 + 字段落点）
+
+| 编号 | 定量断言 | 阈值 / 数值 | 落点（文件::字段/属性） | 用例 |
+| --- | --- | --- | --- | --- |
+| A1 | 五视图逐标记几何 = oracle | 中心/半径/6 顶点/透明度/线宽误差 ≤ 0.02px（桌面 890×460、紧凑 340×430、导出 1200×620） | `reference/engine.js::layout` ↔ `tests/oracle.py::layout`；`mark[data-cx/cy/r/verts/opacity]` | 五视图几何 5 项 + `test_transition_all_pairs` + `test_export_svg_all_views_and_selection` |
+| A2 | 20 组有序视图切换终态 | 20/20 与 oracle 一致；仅当前静态层 opacity=1；kind 仅 axes 为 poly | `body[data-view]`、`[data-testid="static-*"]`、`mark[data-kind]` | `test_transition_all_pairs` |
+| A3 | 过渡时长与缓动 | 600ms / 420ms / 260ms；150ms 进度 0.42–0.75；450ms > 0.88；520ms 仍动；620ms 收束 | `app.js::DURATION`、`body[data-anim-t]`、`mark[data-cx/cy]` | `test_transition_view_timing_and_easing` |
+| A4 | 打断与无残留 | 打断首帧位移 < 全程 25%；收束后 600ms 几何不变 | `app.js::startAnim/setState`；`body[data-animating]` | `test_transition_interruption_and_rapid_switch` |
+| A5 | 六边形↔六轴 morph | 150ms `fill-opacity` ∈ 0.3–0.7；axes 5 个 L、无 Z、r=0；回程闭合 r>0 | `mark[data-kind/fill-opacity/d/r]` | `test_transition_morph_to_axes_and_back` |
+| A6 | 播放节拍与循环 | 1× 1500ms、2× 750ms、0.5× 3000ms/月；12→1；减少动态 1200ms/月、切换 0ms | `app.js::PLAY_MS/REDUCED_PLAY_MS`；`body[data-month]` | `test_play_pause_speed_and_loop`、`test_reduced_motion_instant` |
+| A7 | 色阶带排序与软底 | 96 款 = 4×24；排序 `(SRM↑, 票数↓, 编号↑)`；软底 rect 96；分界 3 条 | `engine.js::ribbonOrder`；`static-spectrum rect/line` | `test_spectrum_geometry_and_chips_match_oracle` |
+| A8 | 盲评场错层 | 桌面 96 枚两两不重叠（间距 ≥ r₁+r₂−0.05）；同分 90.0 三款同 x 三 y | `engine.js::packLane`；`mark[data-cx/cy/r]` | `test_blind_geometry_matches_oracle` |
+| A9 | 导出 SVG 定量 | 96 标记；1200×840；逐标记 = oracle（1200×620）；仅白名单元素；bbox > 1100×700 | `app.js::buildExportSvg`；`svg path[data-testid="mark"]` | `test_export_svg_menu`、`test_export_svg_all_views_and_selection` |
+| A10 | 导出 CSV 定量 | 97 行 × 16 列；BOM + CRLF + 全引号；逐字节 = oracle；与状态无关 | `engine.js::csvText`；`export-sample.csv` | `test_export_csv_exact` |
+| A11 | 数据/看定量 | 总票 124,200；加权均分 89.9；12 个月票数序列；60 条看点逐字 = oracle | `engine.js::kpis/monthInsight`；`visible text` | `test_oracle_formats_and_kpis`、`test_insights_match_oracle_all_views` |
+| A12 | 布局/手机定量 | 1440：`chart.bottom ≤ 960`、`wrapW 850–950`、6 KPI 一行；390：`scrollW=390`、`svgW 300–360`、`svgH=430` | `styles.css` 断点；`app.js::measure`；`body.scrollWidth` | `test_desktop_viewport_layout`、`test_mobile_layout_and_touch`、`test_resize_relayout` |
 
 ## 八、复核方式
 

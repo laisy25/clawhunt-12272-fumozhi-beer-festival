@@ -99,13 +99,13 @@ python tests/cross_check.py --out evidence/cross-check.txt  # 去重复核：0 �
 python identify.py                         # brief / data / key 三列 SHA-256
 ```
 
-**一步判定**：`python input/generate.py --check && python input/design/make_design.py --check && python tests/manifest.py --check && python -m pytest -q` → 末四行应为 `[ok]`/`OK`/`[ok]`/`47 passed`（详见 `evidence/repro.txt`）。
+**一步判定**：`python run_all.py`（数据复现 → 设计稿复现 → 清单校验 → 指纹 → 批内去重 → 47 项离线验收，约 2–3 分钟；`--skip-pytest` 只跑前 5 步数秒）。等价基础命令：`python input/generate.py --check && python input/design/make_design.py --check && python tests/manifest.py --check && python -m pytest -q` → 末四行应为 `OK`/`[ok]`/`[ok]`/`47 passed`（详见 `evidence/repro.txt`）。
 
 **实跑环境（仅此，不放大）**：Windows 11 + Python 3.14.0 + pytest 9.2.0 + Playwright 1.62.0 + Chromium 151（headless，`offline=True`，`file://`）→ **47 passed**；fresh clone（`git clone` 后按 §五 命令）→ **47 passed**（`evidence/fresh-clone.txt`）。Linux / macOS、Firefox / WebKit、真机未验证。
 
 **证据包（`evidence/`）**：`tests.txt`（完整 pytest 原始输出 + fresh clone 输出）、`fresh-clone.txt`、`repro.txt`（一键复跑与预期）、`oracle.txt`（年度/月度/酒厂读数 + 60 条看点 + 边界样例）、`identify.txt`、`cross-check.txt`、`summary.md`、`MANIFEST.sha256`、6 张 1440×960 桌面截图（menu/spectrum/recipe/axes/blind/selected）、2 张 390×844@2x 手机整页（menu/blind）、6 份 1200×840 导出 SVG（五视图 + 六轴选中）、`export-sample.csv`。
 
-**去重复核（第三方可自行判定）**：`python identify.py` 输出 brief/data/key 三列指纹；一条命令 `python tests/cross_check.py` 对同批已交付 `clawhunt-12274 / 12275 / 12277 / 12278 / 11679` 逐文件 SHA-256（同哈希才计相同）+ 视图标签集合 + 18 个主题专属词，输出「逐文件 0 个相同、视图交集空、0 个主题词命中、结论：不重复」；`evidence/cross-check.txt` 为实跑记录。范围边界：不含他人在制单、在投未交付包与更早系列。仓库外 fresh clone 无同批目录时，`tests/cross_check.py` 回退读取 `evidence/cross-check.txt`。**与同批题包的差异对照**：
+**去重复核（第三方可自行判定）**：`python identify.py` 输出 brief/data/key 三列指纹；一条命令 `python tests/cross_check.py` 对同批已交付 `clawhunt-12274 / 12275 / 12277 / 12278 / 11679` 逐文件 SHA-256（同哈希才计相同）+ 视图标签集合 + 18 个主题专属词，输出「逐文件 0 个相同、视图交集空、0 个主题词命中、结论：不重复」；`evidence/cross-check.txt` 为实跑记录。范围边界：**平台侧全量查重由平台执行**；本包只做本机可核验的同批 5 包逐文件比对 + 可迁移指纹（`identify.py [其他题包路径]` 可对任意同结构包核对，命中即退出 1）；**不含**他人在制单、在投未交付包与更早系列。仓库外 fresh clone 无同批目录时，`tests/cross_check.py` 回退读取 `evidence/cross-check.txt`。**与同批题包的差异对照**：
 
 | 题包 | 场景 / 数据 | 五视图家族 | 视觉 | 标记数 |
 | --- | --- | --- | --- | --- |

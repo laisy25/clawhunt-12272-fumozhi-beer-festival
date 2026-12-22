@@ -430,8 +430,8 @@ def test_sources_license_and_compliance():
         assert not re.search(r"https?://", txt.replace("http://www.w3.org/2000/svg", "")), f"{rel} 含外部 URL"
         assert "cdn." not in txt.lower() and "googleapis" not in txt.lower() and "unpkg" not in txt.lower()
         assert not re.search(r"@import\s+url", txt)
-    # 无真实数据与同批他题主题词（rubric 的 S4 反例中会点名他包主题词，故排除 rubric）
-    all_core = "\n".join(file_text(p) for p in ["brief.md", "README.md", "SOURCES.md", "reference/engine.js", "reference/app.js", "input/data/README.md", "input/design/design-notes.md"])
+    # 无真实数据与同批他题主题词（rubric 的 S4 反例、README 的差异对照表会点名他包主题词，故排除二者）
+    all_core = "\n".join(file_text(p) for p in ["brief.md", "SOURCES.md", "reference/engine.js", "reference/app.js", "input/data/README.md", "input/design/design-notes.md"])
     for other in ["岚城", "青岚", "鹭湾", "七日银幕", "银幕观察", "窑火", "线网图鉴"]:
         assert other not in all_core, f"出现同批他题主题词 {other}"
     for token in ["虚构", "不含", "真实"]:

@@ -1,0 +1,91 @@
+{
+  "story": "浮沫志 · 2026 澄川精酿啤酒节",
+  "publisher": "浮沫 FLOAT & FOAM（虚构）",
+  "festival": "2026 澄川精酿啤酒节 · 年度酒单",
+  "range": "2026-01 至 2026-12（8 家酒厂 × 12 个月 = 96 款月度限定）",
+  "unit": "品鉴票（票）；酒精度 %vol；苦度 IBU；色度 SRM；原麦汁 °P；价格 元/330ml",
+  "months": [
+    {
+      "month": 1,
+      "label": "一月",
+      "short": "1月",
+      "days": 31
+    },
+    {
+      "month": 2,
+      "label": "二月",
+      "short": "2月",
+      "days": 28
+    },
+    {
+      "month": 3,
+      "label": "三月",
+      "short": "3月",
+      "days": 31
+    },
+    {
+      "month": 4,
+      "label": "四月",
+      "short": "4月",
+      "days": 30
+    },
+    {
+      "month": 5,
+      "label": "五月",
+      "short": "5月",
+      "days": 31
+    },
+    {
+      "month": 6,
+      "label": "六月",
+      "short": "6月",
+      "days": 30
+    },
+    {
+      "month": 7,
+      "label": "七月",
+      "short": "7月",
+      "days": 31
+    },
+    {
+      "month": 8,
+      "label": "八月",
+      "short": "8月",
+      "days": 31
+    },
+    {
+      "month": 9,
+      "label": "九月",
+      "short": "9月",
+      "days": 30
+    },
+    {
+      "month": 10,
+      "label": "十月",
+      "short": "10月",
+      "days": 31
+    },
+    {
+      "month": 11,
+      "label": "十一月",
+      "short": "11月",
+      "days": 30
+    },
+    {
+      "month": 12,
+      "label": "十二月",
+      "short": "12月",
+      "days": 31
+    }
+  ],
+  "styles": [
+    "IPA",
+    "世涛",
+    "小麦",
+    "拉格",
+    "酸啤",
+    "赛松"
+  ],
+  "note": "全部酒厂、酒款、评分、票数与文案均为虚构合成，仅用于出题与评测；不含任何真实商业数据或个人信息。",
+  "seed_note": "固定常量表（非随机）；本文件即唯一数据源"
+}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="浮沫志 · 2026 澄川精酿啤酒节：8 家虚构酒厂 × 12 个月 = 96 款月度限定酒，五种视图连续变形切换的离线数据故事。">
+  <title>浮沫志 · 2026 澄川精酿啤酒节</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="menu" data-month="1" data-brewery="" data-beer="" data-animating="false" data-playing="false" data-ready="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">沫</span>
+        <div class="brand-text">
+          <b>浮沫 FLOAT &amp; FOAM</b>
+          <span>澄川精酿啤酒节 · 年度酒单档案</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">2026 年度酒单 · 1–12 月</span>
+        <span class="pill pill-ghost">虚构合成数据</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DATA STORY · 2026 CHENGCHUAN CRAFT BEER FESTIVAL</p>
+        <h1>浮沫志<span class="h1-dot">.</span></h1>
+        <p class="lede">8 家酒厂、12 个月、96 款月度限定。同一批酒，五种看法：酒单墙、色阶带、配方三角、六轴场、盲评场。切换时，96 枚六边形令牌会连续变形——六轴场里，它们会展开成一条条折线。</p>
+      </div>
+      <div class="hero-note">
+        <div class="ticket">
+          <p class="ticket-top">TASTING PASS · 2026</p>
+          <p class="ticket-main"><b>96</b> 款 · <b>8</b> 厂 · <b>12</b> 月</p>
+          <p class="ticket-sub">品鉴票 124,200 张 · 盲评分 78.4–96.8</p>
+          <p class="ticket-stamp" aria-hidden="true">年度酒单</p>
+        </div>
+        <p class="muted hero-disclaimer">全部酒厂、酒款、评分、票数与文案均为虚构，仅用于出题与评测。</p>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="年度关键读数" data-testid="kpis">
+      <article class="kpi">
+        <p class="kpi-label">年度总品鉴票</p>
+        <p class="kpi-value"><span data-testid="kpi-total">—</span><span class="kpi-unit">票</span></p>
+        <p class="kpi-sub" data-testid="kpi-total-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">加权盲评均分</p>
+        <p class="kpi-value"><span data-testid="kpi-weighted">—</span><span class="kpi-unit">分</span></p>
+        <p class="kpi-sub">按品鉴票加权 · 满分 100</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">年度最高分</p>
+        <p class="kpi-value"><span data-testid="kpi-top">—</span><span class="kpi-unit">分</span></p>
+        <p class="kpi-sub" data-testid="kpi-top-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">年度票王</p>
+        <p class="kpi-value"><span data-testid="kpi-voteking">—</span><span class="kpi-unit">票</span></p>
+        <p class="kpi-sub" data-testid="kpi-voteking-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">年度最苦</p>
+        <p class="kpi-value"><span data-testid="kpi-bitter">—</span><span class="kpi-unit">IBU</span></p>
+        <p class="kpi-sub" data-testid="kpi-bitter-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">年度最烈</p>
+        <p class="kpi-value"><span data-testid="kpi-strong">—</span><span class="kpi-unit">%vol</span></p>
+        <p class="kpi-sub" data-testid="kpi-strong-sub">—</p>
+      </article>
+    </section>
+
+    <main id="main" class="main">
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">酒单墙 · 一月</h2>
+            <p class="chart-sub" data-testid="view-subtitle">—</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="切换图表视图" data-testid="view-tabs">
+            <button type="button" role="tab" id="tab-menu" data-testid="view-tab" data-view="menu" aria-selected="true" aria-controls="chart" tabindex="0"><b>酒单墙</b><span>1</span></button>
+            <button type="button" role="tab" id="tab-spectrum" data-testid="view-tab" data-view="spectrum" aria-selected="false" aria-controls="chart" tabindex="-1"><b>色阶带</b><span>2</span></button>
+            <button type="button" role="tab" id="tab-recipe" data-testid="view-tab" data-view="recipe" aria-selected="false" aria-controls="chart" tabindex="-1"><b>配方三角</b><span>3</span></button>
+            <button type="button" role="tab" id="tab-axes" data-testid="view-tab" data-view="axes" aria-selected="false" aria-controls="chart" tabindex="-1"><b>六轴场</b><span>4</span></button>
+            <button type="button" role="tab" id="tab-blind" data-testid="view-tab" data-view="blind" aria-selected="false" aria-controls="chart" tabindex="-1"><b>盲评场</b><span>5</span></button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap" tabindex="0"
+             aria-label="图表区域：左右方向键切换月份，空格播放或暂停，数字键 1 到 5 切换视图，Esc 清除选择">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-desc" xmlns="http://www.w3.org/2000/svg">
+            <desc id="chart-desc">2026 澄川精酿啤酒节 8 家虚构酒厂 12 个月共 96 款酒的 5 种视图，可切换月份并连续变形过渡。</desc>
+            <g id="band-layer"></g>
+            <g id="static-layers"></g>
+            <g id="mark-layer"></g>
+            <g id="hit-layer"></g>
+          </svg>
+          <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="controls">
+          <div class="month-group" role="radiogroup" aria-label="选择月份" data-testid="month-group"></div>
+          <div class="play-group">
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放一年</button>
+            <label class="speed">速度
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chart-foot">
+          <p class="hint" data-testid="view-hint">—</p>
+          <p class="live" data-testid="live-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="legend" data-testid="legend" role="group" aria-label="酒厂图例：点击选中或取消"></div>
+      </section>
+
+      <aside class="side">
+        <section class="card insight-card" aria-labelledby="insight-heading">
+          <h2 id="insight-heading"><span class="dot" aria-hidden="true"></span>本月看点</h2>
+          <p class="insight" data-testid="insight">—</p>
+          <p class="insight-note">文案随视图与月份更新；全部数字来自同一份原始数据。</p>
+        </section>
+
+        <section class="card menu-card" aria-labelledby="monthlist-heading">
+          <div class="card-head">
+            <h2 id="monthlist-heading" data-testid="monthlist-title">本月酒单</h2>
+            <span class="chip chip-plain" data-testid="monthlist-chip">按品鉴票</span>
+          </div>
+          <div class="month-list" data-testid="month-list" aria-label="当月 8 款酒（按品鉴票降序）"></div>
+        </section>
+
+        <section class="card profile-card" aria-labelledby="profile-heading">
+          <div class="card-head">
+            <h2 id="profile-heading">酒厂 / 酒款档案</h2>
+            <span class="chip" data-testid="profile-chip">年度票王酒厂</span>
+          </div>
+          <div data-testid="profile" data-kind="brewery" data-id="b3"></div>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-heading">
+          <h2 id="export-heading">带走这一页</h2>
+          <div class="export-actions">
+            <button type="button" class="btn" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn btn-ghost" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="status" data-testid="link-status" role="status" aria-live="polite"></p>
+          <p class="muted small">SVG 为 1200×840 自包含海报；CSV 为 96 行 × 16 列（UTF-8 BOM + CRLF，全字段引号）。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel table-panel" aria-labelledby="table-heading">
+      <div class="table-head">
+        <div>
+          <h2 id="table-heading">数据表</h2>
+          <p class="muted small">96 行 = 8 家酒厂 × 12 个月；按酒厂 b1–b8、月份 1–12 升序。屏幕阅读器可用此表替代图形。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table">
+          <caption>2026 澄川精酿啤酒节 8 家虚构酒厂 × 12 个月共 96 款酒的原始字段与配方（全部虚构）</caption>
+          <thead>
+            <tr>
+              <th scope="col">编号</th><th scope="col">酒款</th><th scope="col">酒厂</th><th scope="col">月份</th><th scope="col">风格</th>
+              <th scope="col">酒精度%</th><th scope="col">苦度 IBU</th><th scope="col">色度 SRM</th><th scope="col">原麦汁 °P</th>
+              <th scope="col">盲评分</th><th scope="col">价格(元)</th><th scope="col">品鉴票</th><th scope="col">配方(麦/花/辅)</th>
+            </tr>
+          </thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><b>口径</b>：月度票数 = 当月 8 款品鉴票之和；月度均分 = 当月 8 款盲评分的算术平均（四舍五入 1 位）；年度加权均分 = Σ(盲评分 × 品鉴票) ÷ Σ品鉴票（四舍五入 1 位）；票王 / 最高分 / 最苦 / 最烈 / 最黑均取极值，并列全部列出；当月名次为竞争排名（1 + 严格大于它的款数，并列同名次）；配方 = 麦芽% / 酒花% / 辅料%，恒和 100；色度分区：浅金 SRM ≤ 8、琥珀 9–20、红棕 21–40、墨黑 ≥ 41。</p>
+      <p><b>来源与授权</b>：全部酒厂、酒款、数据、参考图与文案为原创虚构，AI 辅助制作；代码与内容以 MIT 授权（正式交付后覆盖 AI 模型训练、评测与改写加工）。见仓库 SOURCES.md / LICENSE。无外部请求、无第三方库、无真实数据。</p>
+    </footer>
+  </div>
+
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

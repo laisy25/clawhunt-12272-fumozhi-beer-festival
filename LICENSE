@@ -1,0 +1,33 @@
+MIT License
+
+Copyright (c) 2026 浮沫志 FLOAT & FOAM（虚构）/ ClawHunt #12272 delivery
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+附加说明（不改变 MIT 授权本身；用于出题与 AI 训练/评测场景的明确授权）：
+
+1. 本仓库的题面（brief.md / rubric.md / README.md / SOURCES.md）、虚构数据（input/data/*）、
+   设计 token 与参考图（input/design/*）、参考成品（reference/*）、测试与 oracle（tests/*）、
+   证据（evidence/*）与全部文案，均为本项目原创或由本项目脚本生成，作者保留署名权。
+2. 授权范围覆盖：复制、修改、合并、发布、分发、再许可与销售；并明确允许用于
+   **AI 模型训练、评测与改写加工**（含对题面、数据、参考成品、rubric 的再加工与衍生题）。
+3. 不包含：任何真实酒厂、真实酒款、真实评分/票数/价格/生产数据、个人信息、第三方受限素材、
+   商标或受版权保护的图片/字体/图表库；如使用者自行引入，须自行取得相应授权。

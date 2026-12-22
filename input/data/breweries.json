@@ -1,0 +1,84 @@
+{
+  "breweries": [
+    {
+      "id": "b1",
+      "name": "泡沫公社",
+      "en": "FLOAT COMMUNE",
+      "short": "泡沫",
+      "founded": 2017,
+      "keeper": "陈沫",
+      "color": "#C97C1E",
+      "tagline": "把第一口泡沫留给排队的人。"
+    },
+    {
+      "id": "b2",
+      "name": "苦昼",
+      "en": "BITTER DAY",
+      "short": "苦昼",
+      "founded": 2019,
+      "keeper": "周昼",
+      "color": "#C0503A",
+      "tagline": "苦得有理有据。"
+    },
+    {
+      "id": "b3",
+      "name": "山雀酿造",
+      "en": "TIT BREWING",
+      "short": "山雀",
+      "founded": 2020,
+      "keeper": "林雀",
+      "color": "#6A9440",
+      "tagline": "把山里的果子丢进发酵罐。"
+    },
+    {
+      "id": "b4",
+      "name": "麦浪",
+      "en": "GRAIN WAVE",
+      "short": "麦浪",
+      "founded": 2015,
+      "keeper": "麦禾",
+      "color": "#A98A55",
+      "tagline": "麦子是主角，别的都是标点。"
+    },
+    {
+      "id": "b5",
+      "name": "白夜",
+      "en": "WHITE NIGHT",
+      "short": "白夜",
+      "founded": 2021,
+      "keeper": "白夜",
+      "color": "#2F8A8F",
+      "tagline": "越夜越清醒。"
+    },
+    {
+      "id": "b6",
+      "name": "松针",
+      "en": "PINE NEEDLE",
+      "short": "松针",
+      "founded": 2018,
+      "keeper": "松岩",
+      "color": "#8A63A8",
+      "tagline": "松脂、烟雾与火。"
+    },
+    {
+      "id": "b7",
+      "name": "野渡",
+      "en": "WILD FERRY",
+      "short": "野渡",
+      "founded": 2016,
+      "keeper": "渡野",
+      "color": "#5674B8",
+      "tagline": "野菌自己会说话。"
+    },
+    {
+      "id": "b8",
+      "name": "半醒",
+      "en": "HALF AWAKE",
+      "short": "半醒",
+      "founded": 2022,
+      "keeper": "苏半",
+      "color": "#C86A82",
+      "tagline": "再喝半杯就醒。"
+    }
+  ]
+}

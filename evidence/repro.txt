@@ -1,0 +1,33 @@
+浮沫志 · 2026 澄川精酿啤酒节 — 一键复跑与预期（ClawHunt #12272）
+================================================================
+
+环境：Windows 11 x64 / Python 3.14.0 / pytest 9.2.0 / Playwright 1.62.0 / Chromium 151（headless，offline=True，file://）
+安装：python -m pip install pytest==9.2.0 playwright==1.62.0 pillow && python -m playwright install chromium
+
+在包根依次执行：
+
+1) python input/generate.py --check
+   预期末两行：
+   OK: input/data/* 与 reference/data.js 均与生成器一致（4 个文件）
+   beers.csv sha256 = e90158d695bd2b84bb82d23f9dfec30a23ce45f0f58d2673dc8ba14012c68557
+
+2) python input/design/make_design.py --check
+   预期：
+   [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+3) python tests/manifest.py --check
+   预期：
+   [ok] MANIFEST.sha256 与磁盘一致（NN 个文件）
+
+4) python -m pytest -q
+   预期末行（约 2 分钟，全部离线）：
+   47 passed in ~120s
+
+5) 辅助：
+   python tests/cross_check.py      → 逐文件 0 个相同 / 视图标签交集：空 / 他包命中：0 个出现 / 结论：不重复
+   python identify.py               → brief / data / key 三列 SHA-256（JSON）
+   python tests/dump_oracle.py      → 重建 evidence/oracle.txt
+   python tests/capture_evidence.py → 重建截图与导出样例
+
+说明：evidence/tests.txt 与 evidence/fresh-clone.txt 为实跑日志，不在 MANIFEST 内（会随复跑变化）；
+MANIFEST 覆盖除 .git / 缓存 / tmp / 上述两份日志 / 自身之外的全部文件。
